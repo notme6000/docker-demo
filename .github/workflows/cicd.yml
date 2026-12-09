@@ -1,4 +1,4 @@
-name: Docker CI/CD Pipeline
+name: CI/CD Pipeline
 
 on:
   push:
@@ -29,7 +29,6 @@ jobs:
         run: |
           docker tag devops-demo \
             ${{ secrets.DOCKER_USERNAME }}/devops-demo:latest
-
           docker tag devops-demo \
             ${{ secrets.DOCKER_USERNAME }}/devops-demo:${{ github.sha }}
 
@@ -37,15 +36,13 @@ jobs:
         run: |
           docker push \
             ${{ secrets.DOCKER_USERNAME }}/devops-demo:latest
-
           docker push \
             ${{ secrets.DOCKER_USERNAME }}/devops-demo:${{ github.sha }}
 
-deploy:
-  needs: build-and-test
+  deploy:
+    needs: build-and-test
+    runs-on: [self-hosted, linux]
 
-  runs-on: [self-hosted, linux]
-
-  steps:
-    - name: Deploy application
-      run: bash "$HOME/deploy.sh" "${{ github.sha }}"
+    steps:
+      - name: Deploy application
+        run: bash "$HOME/deploy.sh" "${{ github.sha }}"
