@@ -40,3 +40,12 @@ jobs:
 
           docker push \
             ${{ secrets.DOCKER_USERNAME }}/devops-demo:${{ github.sha }}
+
+deploy:
+  needs: build-and-test
+
+  runs-on: [self-hosted, linux]
+
+  steps:
+    - name: Deploy application
+      run: bash "$HOME/deploy.sh" "${{ github.sha }}"
