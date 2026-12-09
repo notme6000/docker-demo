@@ -9,7 +9,7 @@ def home():
         <body style="background:#121212;color:white;
                      text-align:center;padding:100px;">
             <h1>DevOps CI/CD Demonstration</h1>
-            <h2>Application Version 4.0</h2>
+            <h2>Application Version 5.0</h2>
             <p>Running inside a Docker container</p>
         </body>
     </html>
